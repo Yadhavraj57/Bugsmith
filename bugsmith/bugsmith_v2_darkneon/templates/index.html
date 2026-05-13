@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-center neon">🐞 BugSmith</h1>
+<p class="text-center">AI-Powered Code Analyzer</p>
+<form action="/upload" method="post" enctype="multipart/form-data" class="text-center mt-4">
+  <input type="file" name="zipfile" class="form-control w-50 mx-auto mb-3" accept=".zip" required>
+  <button class="btn btn-neon">Analyze</button>
+</form>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center neon">Analyzing your project…</h2>
+
+<div class="progress my-4" style="height:25px;">
+  <div id="bar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width:10%;"></div>
+</div>
+
+<div id="step" class="text-center text-info">Starting…</div>
+
+<div style="display:flex; justify-content:center; gap:12px; margin-top:16px;">
+  <a href="/" class="btn btn-outline-light" style="padding:8px 12px; text-decoration:none; border-radius:8px; border:1px solid rgba(255,255,255,0.2);">
+    ⏪ Cancel / Upload another
+  </a>
+</div>
+
+<script>
+async function poll() {
+  try {
+    const res = await fetch("/progress/{{ job_id }}", { cache: "no-store" });
+    const data = await res.json();
+    const step = data.step || "Working…";
+    document.getElementById("step").innerText = step;
+
+    let pct = 10;
+    if (step.includes("Creating virtual")) pct = 20;
+    else if (step.includes("Installing")) pct = 35;
+    else if (step.includes("Pytest")) pct = 55;
+    else if (step.includes("Bandit")) pct = 75;
+    else if (step.includes("Mypy")) pct = 90;
+    else if (step.includes("Complete") || step.includes("Generating report")) pct = 100;
+
+    document.getElementById("bar").style.width = pct + "%";
+
+    if (step.startsWith("Complete")) {
+      window.location.href = "/report/{{ job_id }}";
+    } else {
+      setTimeout(poll, 1200);
+    }
+  } catch (e) {
+    setTimeout(poll, 1500);
+  }
+}
+poll();
+</script>
+{% endblock %}

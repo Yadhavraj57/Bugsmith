@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>BugSmith Report</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div style="max-width:1100px;margin:20px auto;padding:18px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+      <h2 class="neon">🐞 BugSmith Report — 5b187c15-119b-4e7a-a891-437da091466f</h2>
+      
+    <div style="display:flex; gap:12px; align-items:center;">
+      <a href="/" class="btn-neon" style="padding:10px 16px; text-decoration:none; border-radius:10px;">🔁 Scan another</a>
+      <a href="#" onclick="window.print(); return false;" class="btn-neon" style="padding:10px 16px; text-decoration:none; border-radius:10px;">⬇️ Save/Print report</a>
+    </div>
+    
+    </div>
+
+    <small>Generated 2025-10-22 16:20:22</small>
+
+    <section class='section'><h3>Runtime Failures</h3><div class='card clean'>✅ No runtime failures detected.</div></section>
+    <section class='section'><h3>Static Issues</h3>
+        <div class='card warn'>
+          <b>[mypy] Incompatible return value type (got &quot;int&quot;, expected &quot;str&quot;)  [return-value]</b><br>
+          <p>Consider adding type hints and fixing incompatible return types.</p>
+          <small>sample_project\src\util.py:5</small>
+        </div>
+        </section>
+  </div>
+</body>
+</html>

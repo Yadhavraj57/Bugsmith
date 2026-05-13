@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>BugSmith Report</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div style="max-width:1100px;margin:20px auto;padding:18px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+      <h2 class="neon">🐞 BugSmith Report — d06d0791-4072-46c7-97da-255b574e69cf</h2>
+      
+    <div style="display:flex; gap:12px; align-items:center;">
+      <a href="/" class="btn-neon" style="padding:10px 16px; text-decoration:none; border-radius:10px;">🔁 Scan another</a>
+      <a href="#" onclick="window.print(); return false;" class="btn-neon" style="padding:10px 16px; text-decoration:none; border-radius:10px;">⬇️ Save/Print report</a>
+    </div>
+    
+    </div>
+
+    <small>Generated 2025-10-30 10:13:56</small>
+
+    <section class='section'><h3>Runtime Failures</h3>
+        <div class='card error'>
+          <b>Test failed: tests/test_calc.py::test_divide_zero_runtime_failure</b><br>
+          <p>tests\test_calc.py:9: AssertionError</p>
+        </div>
+        </section>
+    <section class='section'><h3>Static Issues</h3><div class='card clean'>✅ No static issues detected.</div></section>
+  </div>
+</body>
+</html>
